@@ -1,0 +1,13 @@
+/.ai/work/
+/.ai/worktrees/
+
+# Local configuration, credentials, and generated state.
+.env
+.env.*
+.secrets
+.credentials
+.symphony/
+.codex/auth.json
+*.log
+.DS_Store
+__pycache__/

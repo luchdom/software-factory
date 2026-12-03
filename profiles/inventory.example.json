@@ -1,0 +1,17 @@
+{
+  "id": "inventory",
+  "name": "Inventory",
+  "repository_key": "inventory",
+  "repository": "~/projects/inventory",
+  "origin": "https://github.com/example/inventory.git",
+  "base_branch": "main",
+  "linear_project": "replace-with-project-slug",
+  "port": 4000,
+  "workflow": "software-factory-v1.md",
+  "delivery_policy": {
+    "completion": "working-tree"
+  },
+  "guidance": [
+    "AGENTS.md"
+  ]
+}

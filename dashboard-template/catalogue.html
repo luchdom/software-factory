@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Design system · Software Factory</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./factory.css">
+  <link rel="stylesheet" href="./issue-drawer.css">
+  <link rel="stylesheet" href="./catalogue.css">
+  <script defer src="./workflow.js"></script>
+  <script defer src="./components.js"></script>
+  <script defer src="./data.js"></script>
+  <script defer src="./patterns.js"></script>
+  <script defer src="./issue-examples.js"></script>
+  <script defer src="./issue-drawer.js"></script>
+  <script defer src="./workspace.js"></script>
+  <script defer src="./session.js"></script>
+  <script defer src="./event-table.js"></script>
+  <script defer src="./manager-ui.js"></script>
+  <script defer src="./catalogue.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#specimens">Skip to components</a>
+  <div class="app-shell system-shell">
+    <header class="system-mast">
+      <a class="brand" href="./index.html" aria-label="Software Factory dashboard">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>Software Factory</strong>
+      </a>
+      <span class="product-name">Software Factory</span>
+      <a class="open-dashboard" href="./index.html">Open dashboard<i data-icon="arrowUp" data-size="14"></i></a>
+    </header>
+    <main class="library-main">
+      <div class="system-heading">
+        <h1>Design system</h1>
+        <p>The visual language and components of the Software Factory.</p>
+      </div>
+      <div class="library-layout">
+        <aside class="library-index" aria-label="Component index">
+          <nav aria-label="Component library">
+            <h2>Visual language</h2>
+            <a href="#foundations"><i data-icon="swatches"></i>Foundations</a>
+            <h2>Components</h2>
+            <a href="#navigation"><i data-icon="overview"></i>Navigation &amp; controls</a>
+            <a href="#buttons"><i data-icon="check"></i>Buttons</a>
+            <a href="#workflow"><i data-icon="branch"></i>Session workflow</a>
+            <a href="#agents"><i data-icon="agents"></i>Agent directory</a>
+            <a href="#metrics"><i data-icon="analytics"></i>Metrics &amp; charts</a>
+            <a href="#tables"><i data-icon="table"></i>Tables</a>
+            <a href="#board"><i data-icon="project"></i>Issues &amp; milestones</a>
+            <a href="#activity"><i data-icon="activity"></i>Activity &amp; feedback</a>
+            <a href="#config"><i data-icon="server"></i>Configuration</a>
+          </nav>
+          <label class="mobile-index"><span>Component library</span><select aria-label="Component group"></select></label>
+        </aside>
+        <div id="specimens" tabindex="-1">
+          <div class="specimen-head"><div><h2 id="group-title">Tables</h2><p id="group-description">Inspect a handoff or compare daily totals.</p></div>
+            <span id="sample-label" class="sample-label"><i></i>Sample data</span>
+          </div>
+          <noscript><p class="notice">Enable JavaScript to explore the component examples.</p></noscript>
+
+          <section id="tables" class="system-group" aria-label="Table examples">
+            <div id="ledger-example"></div>
+            <details class="panel variant-details" open>
+              <summary><span><i data-icon="analytics" data-size="17"></i>Daily breakdown</span><i data-icon="down" data-size="15"></i></summary>
+              <div class="table-wrap" id="daily-sample" role="region" aria-label="Daily breakdown example" tabindex="0"></div>
+            </details>
+          </section>
+
+          <section id="workflow" class="system-group" aria-label="Workflow examples" hidden>
+            <div class="sample-controls"><label class="option-field">Session state<select id="session-example">
+              <option value="replay">Example replay</option><option value="agent-wait">Auditor waiting on PM</option>
+              <option value="your-input">Waiting on your decision</option><option value="written-answer">Waiting on a written answer</option>
+              <option value="multiple">Multiple sessions</option>
+              <option value="unreported">Ownership unreported</option><option value="idle">Idle runtime</option>
+            </select></label><button class="text-action" id="workflow-definition" type="button"><i data-icon="book" data-size="15"></i>Workflow definition</button></div>
+            <div id="workflow-example"></div>
+            <div class="panel sample-panel"><h3>Step states</h3><div class="state-specimens" id="stations"></div></div>
+          </section>
+          <section id="board" class="system-group" aria-label="Issue board examples" hidden>
+            <div class="panel sample-panel">
+              <h3>Issue details</h3>
+              <div class="action-examples" id="issue-examples"></div>
+            </div>
+          </section>
+          <section id="config" class="system-group" aria-label="Configuration examples" hidden>
+            <div id="settings-example"></div>
+            <div class="panel sample-panel">
+              <h3>Project setup and connections</h3>
+              <div class="sample-controls">
+                <label class="option-field">Manager state<select id="manager-example-state">
+                  <option value="ready">Saved projects</option>
+                  <option value="empty">New workspace</option>
+                  <option value="telegram-setup">First-time Telegram setup</option>
+                  <option value="telegram-unavailable">Telegram receiver unavailable</option>
+                  <option value="telegram-recovered">Telegram receiver recovered</option>
+                  <option value="waiting">Switch waiting</option>
+                  <option value="confirmed">Switch confirmed</option>
+                  <option value="unavailable">Runtime unavailable</option>
+                </select></label>
+              </div>
+              <div id="manager-example"></div>
+            </div>
+          </section>
+
+          <section id="buttons" class="system-group" aria-label="Button examples" hidden></section>
+
+          <section id="agents" class="system-group" aria-label="Agent examples" hidden>
+            <div class="directory-tools"><span class="meta" id="agent-count"></span>
+              <label class="search"><i data-icon="search" data-size="16"></i><span class="sr-only">Search agents</span><input id="agent-search" type="search" placeholder="Search agents"></label></div>
+            <div class="directory-grid" id="directory"></div>
+          </section>
+
+          <section id="metrics" class="system-group" aria-label="Metric and chart examples" hidden>
+            <div class="sample-controls"><label class="option-field">Analytics period<select id="metric-range"><option value="7">Last 7 days</option><option value="14">Last 14 days</option></select></label></div>
+            <div class="metric-strip" id="metric-examples"></div>
+            <div class="analytics-grid">
+              <article class="panel"><div class="panel-head"><div><h3>Token usage</h3><p id="chart-range"></p></div></div><div id="chart-example" class="chart-body"></div></article>
+              <div id="pace-example"></div>
+            </div>
+            <article class="panel"><div class="panel-head"><div><h3>Run outcomes</h3><p id="outcome-count"></p></div></div><div class="outcomes" id="outcome-example"></div></article>
+          </section>
+
+          <section id="navigation" class="system-group" aria-label="Navigation and control examples" hidden>
+            <div class="panel sample-panel"><h3>Workspace navigation</h3><div class="nav-surface">
+              <nav class="main-nav" aria-label="Example dashboard views">
+                <a href="./index.html#overview" aria-current="page"><i data-icon="overview" data-size="15"></i>Workflow</a>
+                <a href="./index.html#board">Board</a><a href="./index.html#agents">Agents</a><a href="./index.html#analytics">Analytics</a><a href="./index.html#activity">Event log</a>
+              </nav>
+              <div class="nav-example-tools"><div id="runtime-example"></div><div id="intake-example"></div><a class="gear-link" href="#config" aria-label="Settings" title="Settings"><i data-icon="settings" data-size="19"></i></a></div>
+            </div></div>
+            <div class="panel sample-panel"><h3>Source and period</h3><div class="control-surface" id="scope-example"></div>
+              <p class="sample-note" id="scope-caption"></p></div>
+            <div class="panel sample-panel"><h3>Actions</h3><div class="action-examples" id="action-examples"></div></div>
+          </section>
+
+          <section id="activity" class="system-group" aria-label="Activity and feedback examples" hidden>
+            <div class="feedback-grid">
+              <article class="panel activity-card"><div class="panel-head"><div><h3>Session activity</h3><p>INV-248</p></div><a class="panel-link" href="#tables" aria-label="View session events"><i data-icon="arrow" data-size="16"></i></a></div>
+                <div id="compact-activity" class="recent-events"></div></article>
+              <article class="panel"><div class="panel-head"><h3>Event detail</h3></div><div id="full-activity" class="event-log"></div></article>
+            </div>
+            <article class="panel sample-panel"><div class="sample-controls"><h3>Connection feedback</h3>
+              <label class="option-field">Preview state<select id="feedback-state"><option value="loading">Loading</option><option value="stale">Stale</option><option value="error">Error</option><option value="empty">Empty</option><option value="ready">Connected</option></select></label></div>
+              <div id="feedback-example" aria-live="polite"></div></article>
+            <div id="diagnostics-example"></div>
+          </section>
+
+          <section id="foundations" class="system-group" aria-label="Design foundations" hidden>
+            <div class="panel sample-panel"><h3>Color</h3><div class="palette" id="palette"></div></div>
+            <div class="foundation-pair">
+              <div class="panel sample-panel"><h3>Typography</h3><div class="type-samples">
+                <div><span class="type-display">Issue board</span><small>Page title</small></div>
+                <div><span class="type-panel">Session workflow</span><small>Panel title</small></div>
+                <div><span>Waiting for feedback</span><small>Body</small></div><div><span class="mono">12:48</span><small>Elapsed time</small></div>
+              </div></div>
+              <div class="panel sample-panel"><h3>Shape and spacing</h3><div class="shape-samples"><div><i class="shape-control"></i>Control</div><div><i class="shape-panel"></i>Panel</div><div><i class="shape-pill"></i>Pill</div></div>
+                <div class="space-samples" id="spacing"></div></div>
+            </div>
+            <div class="panel sample-panel"><h3>Interface icons</h3><div class="icon-collection" id="icons"></div></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

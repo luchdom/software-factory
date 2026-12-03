@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./factory.css">
+  <link rel="stylesheet" href="./issue-drawer.css">
+  <title>Real-time workflow view · Software Factory</title>
+  <script defer src="./workflow.js"></script>
+  <script defer src="./components.js"></script>
+  <script defer src="./data.js"></script>
+  <script defer src="./patterns.js"></script>
+  <script defer src="./issue-examples.js"></script>
+  <script defer src="./issue-drawer.js"></script>
+  <script defer src="./workspace.js"></script>
+  <script defer src="./session.js"></script>
+  <script defer src="./event-table.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+  <div class="app-shell">
+    <header class="masthead">
+      <a class="brand" href="#overview" aria-label="Software Factory overview">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>Software Factory</strong>
+      </a>
+      <nav class="main-nav" aria-label="Dashboard views">
+        <a href="#overview" data-view="overview"><i data-icon="overview" data-size="15"></i>Workflow</a>
+        <a href="#board" data-view="board">Board</a>
+        <a href="#agents" data-view="agents">Agents</a>
+        <a href="#analytics" data-view="analytics">Analytics</a>
+        <a href="#activity" data-view="activity">Event log</a>
+      </nav>
+      <div class="mast-tools"><div data-component="runtime"></div><div data-component="intake"></div>
+        <a href="#config" data-view="config" class="gear-link" aria-label="Settings" title="Settings"><i data-icon="settings" data-size="19"></i></a></div>
+    </header>
+    <main id="main" tabindex="-1">
+        <div class="page-head">
+          <div><h1 id="page-title">Real-time workflow view</h1><p id="page-context">Example inventory workflow</p></div>
+          <div data-component="scope"></div>
+        </div>
+        <div id="notice" class="notice" role="status" hidden></div>
+        <noscript><p class="notice">Enable JavaScript to view the session map and replay.</p></noscript>
+
+        <section id="overview" class="view">
+          <div class="metric-strip" id="overview-metrics" aria-label="Overview metrics"></div>
+          <div data-component="session"></div>
+          <div class="lower-grid">
+            <div id="diagnostics"></div>
+            <section class="panel activity-card"><div class="panel-head"><div><h2>Session activity</h2><p id="activity-scope"></p></div>
+              <a class="panel-link" href="#activity" aria-label="Open event log"><i data-icon="arrow" data-size="16"></i></a></div>
+              <div id="recent-events" class="recent-events"></div></section>
+          </div>
+        </section>
+        <section id="board" class="view" hidden aria-label="Issue board"></section>
+        <section id="config" class="view" hidden aria-label="Configuration"></section>
+
+        <section id="agents" class="view" hidden aria-label="Agent directory">
+          <div class="directory-tools"><span class="meta" id="agent-count"></span>
+            <label class="search"><i data-icon="search" data-size="16"></i><span class="sr-only">Search agents</span><input id="agent-search" type="search" placeholder="Search agents"></label></div>
+          <div class="directory-grid" id="directory"></div>
+        </section>
+        <section id="analytics" class="view" hidden aria-label="Analytics">
+          <div class="metric-strip" id="analytics-metrics"></div>
+          <div class="analytics-grid">
+            <section class="panel"><div class="panel-head"><div><h2>Token usage</h2><p class="chart-period"></p></div></div><div id="analytics-chart" class="chart-body"></div></section>
+            <section class="panel"><div class="panel-head"><div><h2 id="outcome-title">Run outcomes</h2><p id="outcome-scope"></p></div></div><div id="outcomes" class="outcomes"></div></section>
+          </div>
+          <div id="analytics-pace"></div>
+          <section class="panel"><div class="panel-head"><h2 id="breakdown-title">Daily breakdown</h2></div><div id="breakdown" class="table-wrap" role="region" aria-labelledby="breakdown-title" tabindex="0"></div></section>
+        </section>
+        <section id="activity" class="view" hidden aria-label="Event log">
+          <div data-component="events"></div>
+        </section>
+    </main>
+    <footer class="workspace-footer"><span>Software Factory</span>
+      <button id="workflow-source" type="button"><i data-icon="branch" data-size="14"></i>Workflow definition</button>
+      <a href="./catalogue.html"><i data-icon="layers" data-size="14"></i>Design system</a>
+    </footer>
+  </div>
+</body>
+</html>
