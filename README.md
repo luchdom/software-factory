@@ -78,8 +78,9 @@ python3 -B scripts/symphony_manager.py serve
 Open [Settings → Projects](http://127.0.0.1:4200/settings?tab=projects) and choose
 **Add project**. Inspect your primary Git checkout. Choose a saved Linear
 connection or add one under **Connections**, then validate the project URL or
-slug. Review the Backlog promotion setting and choose **Save project**. New
-activations start with intake paused.
+slug. Review the Backlog promotion setting and choose **Save project**. Select
+**Activate** on the saved project. When you are ready for Software Factory to
+pick up issues, choose **Resume intake**.
 
 <picture>
   <source media="(max-width: 640px)" srcset="docs/images/linear-project-setup-mobile.webp">
